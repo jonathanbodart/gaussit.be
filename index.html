@@ -32,8 +32,19 @@
     <img src="gits-lockup-white.svg" alt="Gauss in the Shell">
     <h1>Elevate your Digital Services.<br>Stand out from the <strong>norm</strong>.</h1>
     <p class="tagline">Solution&nbsp;architecture · Applied&nbsp;AI · Digital&nbsp;compliance</p>
-    <p class="contact"><a href="mailto:jonathan@gaussit.be">jonathan@gaussit.be</a> · <a href="https://www.linkedin.com/in/jonathanbodart">LinkedIn</a></p>
+    <p class="contact"><a id="contact-email" data-u="tcatnoc" data-d="eb.tissuag">contact [at] gaussit [dot] be</a> · <a href="https://www.linkedin.com/in/jonathanbodart">LinkedIn</a></p>
   </main>
   <footer>Gauss In The Shell BV (in oprichting)</footer>
+  <script>
+    // Assemble the address at runtime so it never appears in the HTML source.
+    (function () {
+      var a = document.getElementById("contact-email");
+      if (!a) return;
+      var r = function (x) { return x.split("").reverse().join(""); };
+      var addr = r(a.dataset.u) + "@" + r(a.dataset.d);
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+    })();
+  </script>
 </body>
 </html>
